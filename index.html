@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FrameVerse Bangladesh — See Better. Live Brighter.</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Preloader Screen -->
+  <div id="preloader" class="preloader">
+    <h1 class="welcome-text">Welcome</h1>
+  </div>
+
+  <!-- Custom Mouse Follower -->
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="cursor-outline" id="cursorOutline"></div>
+
+  <!-- Navbar -->
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="logo">
+        <span class="frame">FRAME</span><span class="verse">VERSE</span>
+        <span class="logo-badge">BD</span>
+      </a>
+      <nav>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#men">Men</a></li>
+          <li><a href="#women">Women</a></li>
+          <li><a href="#unisex">Unisex</a></li>
+          <li><a href="#power-card" class="nav-btn">Drop Power Card</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 1. Hero / Landing Section -->
+  <section id="home" class="hero">
+    <div class="hero-tag">FrameVerse Bangladesh</div>
+    <h1>See Better. <span>Live Brighter.</span></h1>
+    <p>Where every frame reflects your style, personality, and perspective. Discover trendy, lightweight eyewear crafted for all-day comfort.</p>
+    <div class="hero-btns">
+      <a href="#men" class="btn btn-primary">Shop Frames</a>
+      <a href="#power-card" class="btn btn-aqua">Drop Power Card</a>
+    </div>
+
+    <div class="trust-strip glass-panel">
+      <div class="trust-item">🕶️ Trendy Frames</div>
+      <div class="trust-item">✅ Premium Quality</div>
+      <div class="trust-item">☁️ All-Day Comfort</div>
+      <div class="trust-item">💎 Modern Look</div>
+    </div>
+  </section>
+
+  <!-- 2. Frames for Men -->
+  <section id="men" class="section">
+    <div class="section-header">
+      <h2>Frames for Men</h2>
+      <p>Sharp, durable, and stylish everyday frames for men.</p>
+    </div>
+    <div class="product-grid" id="menGrid"></div>
+  </section>
+
+  <!-- 3. Frames for Women -->
+  <section id="women" class="section">
+    <div class="section-header">
+      <h2>Frames for Women</h2>
+      <p>Elegant cat-eye, pastel, and lightweight gold-rimmed designs.</p>
+    </div>
+    <div class="product-grid" id="womenGrid"></div>
+  </section>
+
+  <!-- 4. Unisex Frames -->
+  <section id="unisex" class="section">
+    <div class="section-header">
+      <h2>Unisex Frames</h2>
+      <p>Versatile styles crafted to look great on everyone.</p>
+    </div>
+    <div class="product-grid" id="unisexGrid"></div>
+  </section>
+
+  <!-- 5. Drop Power Card Section -->
+  <section id="power-card" class="section">
+    <div class="power-section glass-panel">
+      <div class="section-header compact">
+        <h2>Drop Your Power Card</h2>
+        <p>যাদের পাওয়ারসহ চশমা প্রয়োজন, তারা নিচে প্রেসক্রিপশন কার্ডের ছবি আপলোড করুন।</p>
+      </div>
+
+      <form id="powerCardForm">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="pcName">আপনার নাম</label>
+            <input type="text" id="pcName" name="name" placeholder="যেমন: রাফি আহমেদ" required>
+          </div>
+          <div class="form-group">
+            <label for="pcPhone">মোবাইল / WhatsApp নম্বর</label>
+            <input type="tel" id="pcPhone" name="phone" placeholder="01XXXXXXXXX" required>
+          </div>
+          <div class="form-group full">
+            <label for="pcFrame">পছন্দের ফ্রেমের নাম / কোড</label>
+            <input type="text" id="pcFrame" name="frame" placeholder="যেমন: Classic Matte Black (FV-M101)">
+          </div>
+          <div class="form-group full">
+            <div class="upload-box">
+              <label for="prescription" class="upload-label">প্রেসক্রিপশন / পাওয়ার কার্ডের ছবি আপলোড করুন</label>
+              <input type="file" id="prescription" name="prescription" accept="image/*,.pdf" required>
+            </div>
+          </div>
+          <div class="form-group full">
+            <label for="pcNote">অতিরিক্ত নোট (যদি থাকে)</label>
+            <textarea id="pcNote" name="note" rows="3" placeholder="যেমন: Blue-cut বা Photochromic লেন্স লাগবে..."></textarea>
+          </div>
+          <div class="form-group full">
+            <button type="submit" class="btn btn-primary btn-full">Submit Power Card</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Order Modal (Shared) -->
+  <div id="orderModal" class="modal-overlay">
+    <div class="modal-content glass-panel">
+      <button class="modal-close" id="closeOrderModal">&times;</button>
+      <h3>Complete Your Order</h3>
+      <p class="modal-subtitle" id="orderProductSummary">Selected Frame</p>
+
+      <form id="orderForm">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="custName">Full Name</label>
+            <input type="text" id="custName" required placeholder="Your Name">
+          </div>
+          <div class="form-group">
+            <label for="custPhone">Phone / WhatsApp Number</label>
+            <input type="tel" id="custPhone" required placeholder="01XXXXXXXXX">
+          </div>
+          <div class="form-group full">
+            <label for="custAddress">Full Delivery Address</label>
+            <textarea id="custAddress" rows="2" required placeholder="House, Road, Area, District"></textarea>
+          </div>
+
+          <div class="form-group full">
+            <label>Payment Method</label>
+            <div class="payment-options">
+              <label class="pay-option">
+                <input type="radio" name="paymentMethod" value="COD" checked>
+                <span><strong>Cash on Delivery (COD)</strong><br><small>150 TK Delivery Charge Advance via bKash</small></span>
+              </label>
+              <label class="pay-option">
+                <input type="radio" name="paymentMethod" value="ONLINE">
+                <span><strong>Online Payment (Full)</strong><br><small>Pay full frame amount via bKash</small></span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Dynamic bKash Instruction Box -->
+          <div class="form-group full">
+            <div class="bkash-box" id="bkashBox">
+              <p class="bkash-title">bKash Payment Instructions</p>
+              <p id="bkashAmountText">Send Money <strong>150 TK</strong> (Delivery Charge) to:</p>
+              <div class="bkash-number">017XXXXXXXX (Personal / Send Money)</div>
+              <label for="trxId" class="trx-label">Enter bKash Transaction ID (TrxID)</label>
+              <input type="text" id="trxId" required placeholder="e.g. BL74K92MPX">
+            </div>
+          </div>
+
+          <div class="form-group full">
+            <button type="submit" class="btn btn-primary btn-full" id="confirmOrderBtn">Confirm Order</button>
+          </div>
+        </div>
+      </form>
+      <p id="orderStatus" class="order-status"></p>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <h3>FRAME<span class="footer-gold">VERSE</span> BANGLADESH</h3>
+    <p>See Better. Live Brighter. • All rights reserved © 2026</p>
+  </footer>
+
+  <!-- Firebase Compat SDKs -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
